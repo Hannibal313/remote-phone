@@ -1,4 +1,5 @@
-package com.yourname.remotephone
+package com.yourname.remotephoneScreenCaptureService.mediaProjection =
+       projectionManager.getMediaProjection(result.resultCode, result.data!!)
 
 import android.content.Intent
 import android.media.projection.MediaProjectionManager
@@ -19,8 +20,7 @@ class MainActivity : AppCompatActivity() {
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
         if (result.resultCode == RESULT_OK && result.data != null) {
-            ScreenCaptureService.mediaProjection =
-                projectionManager.getMediaProjection(result.resultCode, result.data!!)
+            ScreenCaptureService.permissionResultData = result.data
             startForegroundService(Intent(this, ScreenCaptureService::class.java))
         } else {
             Toast.makeText(this, "Screen capture permission denied", Toast.LENGTH_SHORT).show()
