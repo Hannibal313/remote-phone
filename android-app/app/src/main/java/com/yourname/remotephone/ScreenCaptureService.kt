@@ -26,7 +26,7 @@ class ScreenCaptureService : Service(), SignalingClient.Listener {
     companion object {
         const val CHANNEL_ID = "remote_phone_screen"
         const val NOTIF_ID = 1
-        var mediaProjection: MediaProjection? = null // set by MainActivity after permission grant
+        var permissionResultData: Intent? = null // set by MainActivity after permission grant
         var relayUrl: String = ""
         var pairToken: String = ""
     }
@@ -100,11 +100,11 @@ class ScreenCaptureService : Service(), SignalingClient.Listener {
     }
 
     private fun addScreenTrack() {
-        val projection = mediaProjection ?: return
+        val resultData = permissionResultData ?: return
         val eglBase = EglBase.create()
         val surfaceTextureHelper = SurfaceTextureHelper.create("CaptureThread", eglBase.eglBaseContext)
 
-        videoCapturer = ScreenCapturerAndroid(projection, object : MediaProjection.Callback() {
+        videoCapturer = ScreenCapturerAndroid(resultData, object : MediaProjection.Callback() {
             override fun onStop() { stopSelf() }
         })
 
@@ -194,7 +194,6 @@ class ScreenCaptureService : Service(), SignalingClient.Listener {
         videoCapturer?.stopCapture()
         peerConnection?.close()
         signaling.close()
-        mediaProjection?.stop()
         super.onDestroy()
     }
 }
